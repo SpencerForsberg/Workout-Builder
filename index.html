@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Workout Program Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+        
+        .form-group {
+            margin-bottom: 30px;
+        }
+        
+        label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+        }
+        
+        .checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 8px;
+            cursor: pointer;
+        }
+        
+        .checkbox-item label {
+            margin: 0;
+            font-weight: 400;
+            cursor: pointer;
+            font-size: 0.95em;
+        }
+        
+        .button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        #results {
+            margin-top: 40px;
+            display: none;
+        }
+        
+        .workout-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .workout-card h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .exercise-item {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .exercise-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .exercise-name {
+            font-weight: 600;
+            font-size: 1.1em;
+            color: #333;
+        }
+        
+        .exercise-details {
+            color: #666;
+            font-size: 0.95em;
+        }
+        
+        .variations {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .variation-btn {
+            background: #e8eaf6;
+            border: 1px solid #667eea;
+            color: #667eea;
+            padding: 5px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            margin-right: 5px;
+            margin-top: 5px;
+            transition: all 0.2s;
+        }
+        
+        .variation-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+        
+        .rest-schedule {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .rest-schedule h3 {
+            color: #856404;
+            margin-bottom: 15px;
+        }
+        
+        .schedule-day {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #ffe69c;
+        }
+        
+        .schedule-day:last-child {
+            border-bottom: none;
+        }
+        
+        .rest-day {
+            color: #e74c3c;
+            font-weight: 600;
+        }
+        
+        .export-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .export-btn {
+            flex: 1;
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .export-btn:hover {
+            background: #218838;
+        }
+        
+        .note {
+            background: #e3f2fd;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💪 Workout Program Generator</h1>
+        <p class="subtitle">Create your personalized fitness program</p>
+        
+        <form id="workout-form">
+            <div class="form-group">
+                <label for="days">Training Days Per Week</label>
+                <select id="days" required>
+                    <option value="">Select days...</option>
+                    <option value="2">2 Days</option>
+                    <option value="3">3 Days</option>
+                    <option value="4">4 Days</option>
+                    <option value="5">5 Days</option>
+                    <option value="6">6 Days</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="split">Training Split</label>
+                <select id="split" required disabled>
+                    <option value="">Select days first...</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Equipment Available</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="eq-bodyweight" value="bodyweight">
+                        <label for="eq-bodyweight">Bodyweight</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="eq-dumbbells" value="dumbbells">
+                        <label for="eq-dumbbells">Dumbbells</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="eq-barbells" value="barbells">
+                        <label for="eq-barbells">Barbells</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="eq-bands" value="bands">
+                        <label for="eq-bands">Bands</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="eq-machines" value="machines">
+                        <label for="eq-machines">Machines</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="eq-fullgym" value="full_gym" checked>
+                        <label for="eq-fullgym">Full Gym</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Priority Muscles (Choose up to 3)</label>
+                <div class="checkbox-group" id="priority-muscles">
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="priority-muscle" id="muscle-chest" value="chest">
+                        <label for="muscle-chest">Chest</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="priority-muscle" id="muscle-front_delts" value="front_delts">
+                        <label for="muscle-front_delts">Front Delts</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="priority-muscle" id="muscle-side_delts" value="side_delts">
+                        <label for="muscle-side_delts">Side Delts</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="priority-muscle" id="muscle-upper_back" value="upper_back">
+                        <label for="muscle-upper_back">Upper Back</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="priority-muscle" id="muscle-lats" value="lats">
+                        <label for="muscle-lats">Lats</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="priority-muscle" id="muscle-glutes" value="glutes">
+                        <label for="muscle-glutes">Glutes</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="priority-muscle" id="muscle-hamstrings" value="hamstrings">
+                        <label for="muscle-hamstrings">Hamstrings</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="priority-muscle" id="muscle-biceps" value="biceps">
+                        <label for="muscle-biceps">Biceps</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="priority-muscle" id="muscle-triceps" value="triceps">
+                        <label for="muscle-triceps">Triceps</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="priority-muscle" id="muscle-quads" value="quads">
+                        <label for="muscle-quads">Quads</label>
+                    </div>
+                </div>
+            </div>
+            
+            <button type="submit" class="button">Generate My Program</button>
+        </form>
+        
+        <div id="results"></div>
+    </div>
+    
+    <script src="workout-generator.js"></script>
+</body>
+</html>
